@@ -1,5 +1,6 @@
 import React from 'react'
 import Title from './Title'
+import { motion } from "motion/react"
 
 const OurWork = () => {
     const workData = [
@@ -20,18 +21,18 @@ const OurWork = () => {
         },
     ]
   return (
-    <div id='ourwork' className='flex flex-col items-center gap-6 py-20 px-4 sm:px-12 lg:px-24 xl:px-40 text-center w-full overflow-hidden text-gray-700 dark:text-white/80'>
+    <motion.div  initial='hidden' whileInView='visible' viewport={{once:true}} transition={{staggerChildren: 0.2}} id='ourwork' className='flex flex-col items-center gap-6 py-20 px-4 sm:px-12 lg:px-24 xl:px-40 text-center w-full overflow-hidden text-gray-700 dark:text-white/80'>
       <Title title='Our Latest Work' description='From strategy to executions, we craft digital solutions that move your business forward'/>
       <div className='grid sm:grid-cols-2 md:grid-cols-3 gap-6 w-full max-w-5xl'>
        {workData.map((work, idx)=>(
-       <div key={idx} className='hover:scale-102 duration-500 transition-all cursor-pointer'>
+       <motion.div initial={{opacity:0, y:30}} whileInView={{opacity:1, y:0}} transition={{duration:0.5, delay: idx * 0.2}} viewport={{once: true}} key={idx} className='hover:scale-102 duration-500 transition-all cursor-pointer'>
            <img src={work.image} alt="" className='w-full rounded-xl'/>
            <h3 className='mt-3 mb-2 text-start text-lg font-semibold'>{work.title}</h3>
            <p className='text-sm w-5/6 text-start opacity-60'>{work.description}</p>
-       </div>
+       </motion.div>
        ))}
       </div>
-    </div>
+    </motion.div>
   )
 }
 
